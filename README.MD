@@ -1,6 +1,36 @@
+# toy-compiler
+
+用 Go 写的玩具编译器：手写词法和语法分析，把代码解析成语法树，再翻译成 LLVM IR 文本，可以用 `lli` 直接运行。
+
+A toy compiler written in Go: a hand-written lexer and parser build an AST, which is then translated into LLVM IR text.
+
+## 怎么跑
+
+```bash
+go run main.go
+```
+
+仓库里没有 `go.mod`，如果运行时提示找不到 `go.mod`，先执行 `go mod init toy-compiler`。
+
+程序会依次输出三段内容：每个示例语句的语法树、实际执行的两条语句、以及生成的 LLVM IR。把最后一段 IR 保存成 `code.ll`，用 `lli code.ll` 可以运行它。
+
+## 目录结构
+
+| 目录 | 内容 |
+|---|---|
+| `token/` | 词法分析 |
+| `ast/` | 语法分析，生成语法树 |
+| `translater/` | 把语法树翻译成 LLVM IR |
+
+## 进度
+
+这是个没有完成的实验。词法里定义了加减乘除和 `if` / `then`，但示例只演示了函数定义、函数调用、加法和字符串字面量；没有看到变量和流程控制的实现。
+
+## 原始说明
+
 用go写的玩具编译器，最终目标是后端套用LLVM生成本机字节码
 
-#Code:
+## Code:
 ```go
 parseCode("def test()")
 parseCode("def test(p1,p2)")
@@ -13,7 +43,7 @@ parseCode("def showMessge(msg) toy_print(msg)")
 parseCode("showMessge('test')")
 ```
 
-#AST:
+## AST:
 ```go
 command>def test(), 解析AST：def-()-(SIG)test()Body Expr: empty-()
 command>def test(p1,p2), 解析AST：def-()-(SIG)test(p1,p2,)Body Expr: empty-()
@@ -31,7 +61,7 @@ CODE 2 RUN>def showMessge(msg) toy_print(msg)
 CODE 2 RUN>showMessge('test')
 ```
 
-#LLVM IR:
+## LLVM IR:
 ``` llvm ir
 
 declare i32 @puts(i8* nocapture) nounwind
@@ -62,7 +92,7 @@ define i32 @main(){
 }
 ```
 
-#lli
+## lli
 ```
 >>lli code.ll
 >>test
